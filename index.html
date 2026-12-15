@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TRACKPATH — Case Study 1 investigation of a courier tracking request using browser developer tools.">
+  <title>TRACKPATH | Courier Request Investigation</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="TRACKPATH home">
+      <span class="brand-mark">T<span>↗</span></span>
+      <span><strong>TRACKPATH</strong><small>COURIER REQUEST INVESTIGATION</small></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#overview">Overview</a><a href="#observation">Observations</a><a href="#flow">Request flow</a><a href="#analysis">Analysis</a><a href="#evidence">Evidence</a>
+    </nav>
+    <span class="case-pill"><i></i> CASE STUDY 01</span>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="overview">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> FULL STACK DEVELOPMENT – I · MCA 2026–28</p>
+        <h1>Trace the request.<br><em>Understand the journey.</em></h1>
+        <p class="hero-lead">An evidence-led investigation of what happens between a customer clicking “Track” and a courier tracking result appearing in the browser.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#observation">Explore the investigation <b>↗</b></a><a class="text-link" href="https://www.delhivery.com/" target="_blank" rel="noopener noreferrer">Open Delhivery ↗</a></div>
+        <div class="hero-meta"><span>CASE STUDY NO. 1</span><span>CLIENT–SERVER MODEL</span><span>HTTP · DEVTOOLS</span></div>
+      </div>
+      <div class="hero-art" aria-label="Illustration of a browser sending a tracking request to a server">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="browser-card">
+          <div class="browser-top"><span></span><span></span><span></span><small>delhivery.com · tracking</small></div>
+          <div class="browser-body"><span class="fake-label">TRACK YOUR ORDER</span><div class="fake-input">Enter AWB / tracking number <b>→</b></div><div class="fake-status"><i></i> Request sent to tracking service</div><div class="skeleton"></div><div class="skeleton short"></div></div>
+        </div>
+        <div class="request-chip">HTTP <b>GET</b></div><div class="response-chip"><span>↙</span><div><b>SERVER RESPONSE</b><small>JSON data received</small></div><strong>✓</strong></div>
+      </div>
+    </section>
+
+    <section class="section intro-grid">
+      <div><p class="eyebrow green">01 / PROJECT BRIEF</p><h2>One click.<br>Several layers.</h2></div>
+      <div class="intro-copy"><p>A courier tracking page is more than a form. When a customer submits a tracking number, the browser may request scripts, styles, images, fonts and shipment data from remote services.</p><p>This case study uses <strong>Delhivery’s public tracking portal</strong> as the observation target and Chrome DevTools to inspect the browser-visible network activity. Private application-server and database steps are explained as a conceptual architecture, not claimed as directly observed.</p></div>
+    </section>
+
+    <section class="section soft-section" id="observation">
+      <div class="section-heading"><div><p class="eyebrow green">02 / FIELD OBSERVATION</p><h2>Network request log</h2><p class="muted">Live measurements captured in Chrome DevTools Network panel (filter: All, Disable cache ON) on Delhivery while repeating AWB <code>123456789012</code> → Track Order.</p></div><span class="status-tag">DevTools evidence verified</span></div>
+      <div class="capture-grid">
+        <article class="capture-card"><div class="capture-head"><div><small>CAPTURE A</small><h3>Normal connection</h3></div><span class="tag">No throttling</span></div><div class="metrics"><div><small>Load / Finish</small><strong>2.93 s / 6.80 s</strong></div><div><small>Requests</small><strong>124 (2.3 MB)</strong></div><div><small>Cache</small><strong>Disabled</strong></div></div><p class="fineprint">DOMContentLoaded: 601 ms · 6.6 MB resources · 93 completed HTTP requests plus inline data entries (clean profile, no extensions).</p></article>
+        <article class="capture-card"><div class="capture-head"><div><small>CAPTURE B</small><h3>Slow 4G</h3></div><span class="tag amber">Slow 4G</span></div><div class="metrics"><div><small>Load / Finish</small><strong>15.71 s / 20.33 s</strong></div><div><small>Requests</small><strong>118 (2.3 MB)</strong></div><div><small>Cache</small><strong>Disabled</strong></div></div><p class="fineprint">DOMContentLoaded: 4.35 s · 6.6 MB resources · 90 completed HTTP requests plus inline data entries using the same All filter.</p></article>
+      </div>
+      <div class="table-tools"><div><h3>Representative requests</h3><p class="muted">URL, method, status, content type, transferred size and duration</p></div><div class="filters" role="group" aria-label="Filter requests"><button type="button" class="filter active" data-filter="all" aria-pressed="true">All</button><button type="button" class="filter" data-filter="document" aria-pressed="false">Document</button><button type="button" class="filter" data-filter="stylesheet" aria-pressed="false">CSS</button><button type="button" class="filter" data-filter="script" aria-pressed="false">Script</button><button type="button" class="filter" data-filter="image" aria-pressed="false">Image</button><button type="button" class="filter" data-filter="font" aria-pressed="false">Font</button><button type="button" class="filter" data-filter="fetch" aria-pressed="false">Fetch/XHR</button></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Request URL</th><th>Method</th><th>Status</th><th>Content type</th><th>Transferred</th><th>Normal</th><th>Slow 4G</th><th>Resource</th></tr></thead><tbody id="requestRows">
+        <tr data-type="document"><td><code>www.delhivery.com/</code></td><td>GET</td><td><b class="code-ok">200</b></td><td>text/html</td><td>3.0 kB</td><td>297.72 ms</td><td>583.39 ms</td><td>Document</td></tr>
+        <tr data-type="stylesheet"><td><code>/_nuxt/185fed1709e02617a69c.css</code></td><td>GET</td><td><b class="code-ok">200</b></td><td>text/css</td><td>6.6 kB</td><td>37.12 ms</td><td>734.65 ms</td><td>Stylesheet</td></tr>
+        <tr data-type="stylesheet"><td><code>cdn.jsdelivr.net/.../materialdesignicons.min.css</code></td><td>GET</td><td><b class="code-ok">200</b></td><td>text/css; charset=utf-8</td><td>34.5 kB</td><td>112.97 ms</td><td>1,760.20 ms</td><td>Stylesheet</td></tr>
+        <tr data-type="script"><td><code>/_nuxt/30a2ac68bc8cb6c8170e.js</code></td><td>GET</td><td><b class="code-ok">200</b></td><td>text/javascript</td><td>10.9 kB</td><td>33.74 ms</td><td>882.85 ms</td><td>Script</td></tr>
+        <tr data-type="script"><td><code>/_nuxt/858a8866b222345e3b34.js</code></td><td>GET</td><td><b class="code-ok">200</b></td><td>text/javascript</td><td>91.3 kB</td><td>118.20 ms</td><td>2,750.37 ms</td><td>Script</td></tr>
+        <tr data-type="image"><td><code>/_nuxt/img/Delhivery_logo.634bf46.webp</code></td><td>GET</td><td><b class="code-ok">200</b></td><td>image/webp</td><td>3.8 kB</td><td>40.17 ms</td><td>878.08 ms</td><td>Image</td></tr>
+        <tr data-type="image"><td><code>/_nuxt/img/home-banner.c195bb1.webp</code></td><td>GET</td><td><b class="code-ok">200</b></td><td>image/webp</td><td>147.7 kB</td><td>43.75 ms</td><td>7,339.74 ms</td><td>Image</td></tr>
+        <tr data-type="font"><td><code>fonts.gstatic.com/.../ibmplexsans/...woff2</code></td><td>GET</td><td><b class="code-ok">200</b></td><td>font/woff2</td><td>40.3 kB</td><td>30.44 ms</td><td>1,234.61 ms</td><td>Font</td></tr>
+        <tr data-type="fetch"><td><code>dlv-api.delhivery.com/v3/unified-tracking-new?wbn=123456789012</code></td><td>GET</td><td><b class="code-ok">200</b></td><td>application/json</td><td>0.8 kB (126 B body)</td><td>263.72 ms</td><td>576.63 ms</td><td>Fetch/XHR</td></tr>
+      </tbody></table></div>
+      <p class="table-note"><strong>Reading the table:</strong> All 9 rows are directly observed in Chrome DevTools during the Normal and Slow 4G captures with Disable cache enabled. Zero 304 or 404 responses occurred in either capture.</p>
+    </section>
+
+    <section class="section" id="flow">
+      <div class="section-heading"><div><p class="eyebrow green">03 / CLIENT–SERVER MODEL</p><h2>How the request travels</h2><p class="muted">A labelled conceptual sequence for the requested architecture.</p></div><span class="status-tag">Conceptual architecture</span></div>
+      <div class="diagram-frame"><img src="docs/diagrams/sequence-diagram.svg" alt="Sequence diagram showing User, Browser, DNS, Web Server, Application Server and Database request and response flow"></div>
+      <div class="legend"><span><i class="dot client"></i> Client-side</span><span><i class="dot network"></i> Network / DNS</span><span><i class="dot server"></i> Server-side</span></div>
+      <p class="callout"><strong>Important distinction:</strong> DevTools shows requests made by the browser to reachable endpoints. The internal application-server processing and database query are not directly visible from a public website; they are shown to explain the logical client–server model.</p>
+    </section>
+
+    <section class="section soft-section" id="analysis">
+      <p class="eyebrow green">04 / ANALYTICAL QUESTIONS</p><h2>What the observations tell us</h2>
+      <div class="qa-grid">
+        <article class="qa-card"><span>Q1</span><h3>What do 200, 304 and 404 mean?</h3><p><b>200 OK:</b> The request succeeded. Our verified tracking API capture returned HTTP 200 with a JSON message stating the test AWB was invalid or very old; HTTP success does not guarantee a shipment was found.</p><p><b>304 Not Modified:</b> A conditional request can reuse a valid cached copy without re-downloading the body. No 304 responses appeared in our captures because Disable cache was enabled.</p><p><b>404 Not Found:</b> The requested resource or route was not found. No 404 response appeared in either capture; its meaning is explained conceptually.</p></article>
+        <article class="qa-card"><span>Q2</span><h3>Why can a second visit be faster?</h3><p>The browser can reuse fresh cached stylesheets, scripts, images and fonts instead of downloading them again. If a cached resource needs validation, the server may return 304 and the browser reuses its local copy. This reduces transferred data and waiting time.</p><p class="muted">Both verified captures kept Disable cache enabled to measure fresh downloads; enabling cache on a repeat visit avoids re-downloading unchanged static assets.</p></article>
+        <article class="qa-card"><span>Q3</span><h3>Who can fix the delay?</h3><p><b>Frontend:</b> reduce large images and scripts, remove unused CSS, defer non-critical scripts, preload key assets and improve rendering.</p><p><b>Network:</b> bandwidth limits, high latency and DNS/TCP/TLS handshakes (evidenced by Slow 4G increasing Load from 2.93 s to 15.71 s and tracking TTFB from 171.93 ms to 562.50 ms without any backend change).</p><p><b>Backend / infrastructure:</b> optimize server processing, database queries, API response time and server/CDN caching. Use the DevTools Timing tab before attributing waiting time to one layer.</p></article>
+      </div>
+    </section>
+
+    <section class="section evidence-section" id="evidence">
+      <div><p class="eyebrow green">05 / EVIDENCE & REPRODUCIBILITY</p><h2>Evidence before conclusions.</h2><p class="muted">Verified Chrome DevTools Network-panel captures (Disable cache ON, filter: All) alongside the supplementary page-state screenshots.</p></div>
+      <div class="evidence-grid">
+        <figure><img src="docs/screenshots/03-network-normal.png" alt="Chrome DevTools Network panel on Delhivery under Normal connection with Disable cache enabled"><figcaption><b>Figure 1.</b> Chrome DevTools Network panel — Normal (No throttling, Disable cache ON, 124 requests, 2.3 MB transferred, Load 2.93 s).</figcaption></figure>
+        <figure><img src="docs/screenshots/04-tracking-request-details.png" alt="Chrome DevTools Headers panel for unified-tracking-new request returning 200 OK application/json"><figcaption><b>Figure 2.</b> Tracking Fetch/XHR request details — <code>GET /v3/unified-tracking-new?wbn=123456789012</code> (200 OK, application/json, 126 B body).</figcaption></figure>
+        <figure><img src="docs/screenshots/05-network-slow4g.png" alt="Chrome DevTools Network panel on Delhivery under Slow 4G with Disable cache enabled"><figcaption><b>Figure 3.</b> Chrome DevTools Network panel — Slow 4G (Disable cache ON, 118 requests, 2.3 MB transferred, Load 15.71 s).</figcaption></figure>
+        <figure><img src="docs/screenshots/01-delhivery-normal-action.png" alt="Delhivery tracking form after submitting test AWB 123456789012"><figcaption><b>Figure 4.</b> Supplementary page-state capture — Delhivery tracking UI response for AWB <code>123456789012</code>.</figcaption></figure>
+      </div>
+      <div class="next-evidence"><div><b>Complete observation log &amp; reproduction checklist</b><p>All verified request metrics, timing breakdowns, and step-by-step reproduction notes are documented in <code>docs/observations.md</code> and <code>docs/capture-guide.md</code>.</p></div><a class="button button-dark" href="docs/observations.md">Open observation log ↗</a></div>
+    </section>
+  </main>
+  <footer><a class="brand footer-brand" href="#top"><span class="brand-mark">T<span>↗</span></span><span><strong>TRACKPATH</strong><small>CASE STUDY NO. 1</small></span></a><span>FULL STACK DEVELOPMENT – I · MCA 2026–28</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

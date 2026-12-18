@@ -112,10 +112,10 @@ These earlier page-state captures show the Delhivery tracking UI after submittin
    ```
    or directly:
    ```bash
-   python3 -m http.server 8000
+   python3 -m http.server 8001
    ```
    *(If `./run.sh` is not executable on another machine, run `chmod +x run.sh` once.)*
-3. Open `http://localhost:8000` in Chrome.
+3. Open `http://localhost:8001` in Chrome.
 4. Click the resource filter buttons (`All`, `Document`, `CSS`, `Script`, `Image`, `Font`, `Fetch/XHR`) in the **Observations** section to verify interactive filtering.
 
 ## Project structure
@@ -143,11 +143,3 @@ TRACKPATH/
 
 ## Live demonstration
 See [`docs/viva-demo-script.md`](docs/viva-demo-script.md) and [`docs/viva-notes.md`](docs/viva-notes.md) for the 5-minute walkthrough and viva Q&A preparation.
-
-## Submission checklist
-- [x] Verify HTML, CSS, JavaScript syntax, links, and resource filtering locally.
-- [x] Verify sequence diagram includes Browser, DNS, Web server, Application server, and Database with conceptual server/database boundary.
-- [x] Capture Chrome DevTools Network panel — Normal, Disable cache ON (`docs/screenshots/03-network-normal.png`, `04-tracking-request-details.png`).
-- [x] Capture Chrome DevTools Network panel — Slow 4G, Disable cache ON (`docs/screenshots/05-network-slow4g.png`).
-- [x] Update observation table and Normal vs Slow 4G metrics with verified DevTools measurements.
-- [ ] Push the verified project to a public GitHub repository and submit the repository URL (manual step — not pushed automatically).
